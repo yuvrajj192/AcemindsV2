@@ -1,18 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Pillar } from "@/lib/types";
+import type { Lecture, Pillar } from "@/lib/types";
 import { Icon } from "@/components/Icons";
 import { Counter, Reveal } from "@/components/Reveal";
 import { EnquireButton, VideoButton } from "@/components/ui";
-import { FacultyCard, LetterCard, PostCard, PosterCard, ReviewCard, ReviewSummary } from "@/components/Cards";
+import { FacultyCard, LetterCard, PostCard, ReviewCard, ReviewSummary } from "@/components/Cards";
 import { Accordion, CourseExplorer, CourseFinder, HeroSlider, StoryCard, ToppersSlider, Trajectory } from "@/components/Interactive";
 import { ArrowLink, SectionHead } from "@/components/Sections";
 import {
-  getCourses, getFaculty, getFaqs, getLetters, getPosters, getPublishedPosts, getReviewSummary, getReviews,
-  getResultStats, getSiteSettings, getSlides, getToppers, getVideoStories, getCategories,
+  getCourses, getFaculty, getFaqs, getLetters, getPublishedPosts, getReviewSummary, getReviews,
+  getResultStats, getSiteSettings, getSlides, getToppers, getVideoStories, getCategories, getLectures,
 } from "@/lib/queries";
-
-const lectureUrl = "https://www.youtube.com/embed/videoseries?list=PLACEHOLDER";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -24,14 +22,57 @@ const pillars: Pillar[] = [
   { icon: "heart", title: "Student-First", text: "Same-day doubt solving" },
 ];
 
+/* Admin-managed lecture card (Admin → Lectures): template image + optional
+   YouTube link. Without a link the card renders as a static preview. */
+function LectureCard({ l, large }: { l: Lecture; large?: boolean }) {
+  const style = { textAlign: "left" as const, color: "inherit" as const };
+  const inner = (
+    <>
+      <Image
+        src={l.img}
+        alt={l.title}
+        width={1672}
+        height={941}
+        sizes={large ? "(max-width: 1024px) 100vw, 60vw" : "(max-width: 1024px) 100vw, 40vw"}
+      />
+      {l.video ? (
+        <span className="overlay">
+          <span className="play-btn" style={large ? undefined : { width: 58, height: 58 }}>
+            <Icon.play />
+          </span>
+        </span>
+      ) : null}
+      <span className="lecture-info">
+        <span>
+          <h4>{l.title}</h4>
+          {l.subtitle ? <small>{l.subtitle}</small> : null}
+        </span>
+        {l.badge ? <span className="badge gold">{l.badge}</span> : null}
+      </span>
+    </>
+  );
+  if (!l.video) {
+    return (
+      <div className="lecture lecture--static" style={style}>
+        {inner}
+      </div>
+    );
+  }
+  return (
+    <VideoButton className="lecture" url={l.video} label={`Play ${l.title}`} style={style}>
+      {inner}
+    </VideoButton>
+  );
+}
+
 export default async function Home() {
   const [
     S, categories, courses, toppers, resultStats, slides, videoStories, letters, reviews,
-    reviewSummary, faculty, posters, faqs, posts,
+    reviewSummary, faculty, faqs, posts, lectures,
   ] = await Promise.all([
     getSiteSettings(), getCategories(), getCourses(), getToppers(), getResultStats(), getSlides(),
-    getVideoStories(), getLetters(), getReviews(), getReviewSummary(), getFaculty(), getPosters(),
-    getFaqs(), getPublishedPosts(),
+    getVideoStories(), getLetters(), getReviews(), getReviewSummary(), getFaculty(),
+    getFaqs(), getPublishedPosts(), getLectures(),
   ]);
   return (
     <>
@@ -170,9 +211,8 @@ export default async function Home() {
         <div className="container why-grid">
           <Reveal className="why-photo">
             <div className="frame">
-              <Image src="/img/faculty/deepak-rana.webp" alt="Deepak Rana Sir, Physics Mentor, IIT Bombay alumnus" fill sizes="(max-width: 1024px) 90vw, 470px" />
+              <Image src="/about.jpeg" alt="Ace Minds — an IIT alumni initiative" fill sizes="(max-width: 1024px) 90vw, 470px" />
             </div>
-            <div className="name-plate"><strong>DEEPAK RANA SIR</strong><span>Physics Mentor · IIT Bombay</span></div>
             <div className="stamp">
               <svg viewBox="0 0 130 130" aria-hidden="true">
                 <defs><path id="circ" d="M65,65 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0" /></defs>
@@ -180,7 +220,6 @@ export default async function Home() {
               </svg>
               <div><b>IIT</b><small>ALUMNI</small></div>
             </div>
-            <span className="hand-note">&ldquo;Derive it, don&apos;t mug it.&rdquo;</span>
           </Reveal>
           <div>
             <SectionHead
@@ -211,14 +250,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ================= POSTERS ================= */}
-      <section className="section section-cream" style={{ paddingBlock: "clamp(60px,8vw,90px)" }}>
-        <div className="container">
-          <SectionHead eyebrow="Happening now" title={<>Don&apos;t miss <span className="tag">these</span></>} />
-          <Reveal stagger className="poster-grid">{posters.map((p) => <PosterCard key={p.title} p={p} />)}</Reveal>
-        </div>
-      </section>
-
       {/* ================= FREE LECTURES + METHOD ================= */}
       <section className="section section-navy on-dark" id="lectures">
         <div className="container">
@@ -226,29 +257,20 @@ export default async function Home() {
             <SectionHead
               eyebrow="Free on YouTube"
               title={<>Watch a class <span className="gold">before you join</span></>}
-              text="Short, sharp concept videos by Deepak Sir — the same style you get in every Ace Minds classroom."
+              text="Short, sharp concept videos — the same style you get in every Ace Minds classroom."
             />
             <a className="btn btn-ghost" href={S.youtube} target="_blank" rel="noopener">Visit channel</a>
           </div>
-          <Reveal className="lecture-grid">
-            <VideoButton className="lecture" url={lectureUrl} style={{ textAlign: "left", color: "inherit" }}>
-              <Image src="/img/lectures/equation-of-trajectory.webp" alt="Equation of Trajectory lecture by Deepak Rana Sir" width={1672} height={941} sizes="(max-width: 1024px) 100vw, 60vw" />
-              <span className="overlay"><span className="play-btn"><Icon.play /></span></span>
-              <span className="lecture-info"><span><h4>Equation of Trajectory</h4><small>Projectile motion · JEE / NEET</small></span><span className="badge gold">Physics</span></span>
-            </VideoButton>
-            <div className="lecture-side">
-              <VideoButton className="lecture" url={lectureUrl} style={{ textAlign: "left", color: "inherit" }}>
-                <Image src="/img/lectures/power-work-done.webp" alt="Power — work done per unit time lecture" width={1672} height={941} sizes="(max-width: 1024px) 100vw, 40vw" />
-                <span className="overlay"><span className="play-btn" style={{ width: 58, height: 58 }}><Icon.play /></span></span>
-                <span className="lecture-info"><span><h4>Power: Work per unit time</h4><small>Work, energy &amp; power</small></span></span>
-              </VideoButton>
-              <div className="yt-card">
-                <span className="hand">New videos every week</span>
-                <h3>Concepts in 10 minutes. Doubts in zero.</h3>
-                <a className="btn btn-sm" href={S.youtube} target="_blank" rel="noopener" style={{ alignSelf: "flex-start" }}>Subscribe</a>
-              </div>
-            </div>
-          </Reveal>
+          {lectures.length ? (
+            <Reveal className={`lecture-grid${lectures.length === 1 ? " lecture-grid--single" : ""}`}>
+              <LectureCard l={lectures[0]} large />
+              {lectures.length > 1 ? (
+                <div className="lecture-side">
+                  {lectures.slice(1).map((l) => <LectureCard key={l.title} l={l} />)}
+                </div>
+              ) : null}
+            </Reveal>
+          ) : null}
 
           <SectionHead center eyebrow="The ACE method" title={<>Four steps. <span className="gold">Every chapter.</span></>} style={{ marginTop: 100 }} />
           <Reveal stagger className="journey">

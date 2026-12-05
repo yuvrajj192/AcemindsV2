@@ -172,6 +172,19 @@ export const posters = pgTable("posters", {
   ...stamps,
 });
 
+/* Homepage “Watch a class” lecture cards — admin supplies the template image
+   and the YouTube link; the first published row renders large. */
+export const lectures = pgTable("lectures", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  mediaId: uuid("media_id").references(() => media.id, { onDelete: "set null" }),
+  title: text("title").notNull(),
+  subtitle: text("subtitle").notNull().default(""),
+  badge: text("badge").notNull().default(""),
+  videoUrl: text("video_url").notNull().default(""),
+  ...listMeta,
+  ...stamps,
+});
+
 export const faqs = pgTable("faqs", {
   id: uuid("id").defaultRandom().primaryKey(),
   q: text("q").notNull(),
@@ -279,6 +292,10 @@ export const toppersRelations = relations(toppers, ({ one }) => ({
 
 export const slidesRelations = relations(slides, ({ one }) => ({
   image: one(media, { fields: [slides.mediaId], references: [media.id] }),
+}));
+
+export const lecturesRelations = relations(lectures, ({ one }) => ({
+  image: one(media, { fields: [lectures.mediaId], references: [media.id] }),
 }));
 
 export const facultyRelations = relations(faculty, ({ one }) => ({

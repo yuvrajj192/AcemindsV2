@@ -468,13 +468,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .why-photo { position: relative; }
 .why-photo .frame { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; max-width: 470px; background: var(--cream-200); box-shadow: var(--shadow-lg); }
 .why-photo .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.why-photo .frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(6, 15, 34, 0.75)); }
-.why-photo .name-plate {
-  position: absolute; left: -20px; bottom: 34px; z-index: 2; background: var(--navy-900); color: var(--white); border-radius: 16px; padding: 16px 22px;
-  border: 2px solid rgba(255, 255, 255, 0.18); box-shadow: var(--shadow);
-}
-.why-photo .name-plate strong { font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; display: block; line-height: 1; letter-spacing: 0.02em; }
-.why-photo .name-plate span { color: var(--gold-400); font-weight: 600; font-size: 0.95rem; display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.25); }
 .why-photo .stamp {
   position: absolute; right: 2%; top: -26px; z-index: 2; width: 130px; height: 130px; border-radius: 50%; background: var(--gold-500); color: var(--navy-900);
   display: grid; place-items: center; text-align: center; box-shadow: var(--shadow);
@@ -483,7 +476,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .why-photo .stamp text { font-family: var(--font-cond); font-weight: 700; font-size: 11.5px; letter-spacing: 3.2px; fill: var(--navy-900); }
 .why-photo .stamp b { font-family: var(--font-display); font-weight: 400; font-size: 2.2rem; line-height: 0.9; }
 .why-photo .stamp small { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; }
-.why-photo .hand-note { position: absolute; right: 0; bottom: -18px; font-family: var(--font-hand); font-size: 1.7rem; color: var(--navy-700); transform: rotate(-5deg); }
 
 .feature-list { display: grid; gap: 14px; margin-top: 28px; }
 .feature {
@@ -509,13 +501,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .lecture-info h4 { margin: 0; font-size: 1.05rem; }
 .lecture-info small { color: rgba(255, 255, 255, 0.6); }
 .lecture-side { display: grid; gap: 24px; }
-.yt-card {
-  border-radius: var(--radius-lg); padding: 28px; background: linear-gradient(135deg, var(--cream-200), var(--cream-100)); color: var(--navy-900);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 18px; position: relative; overflow: hidden;
-}
-.yt-card::after { content: "▶"; position: absolute; right: -10px; bottom: -40px; font-size: 10rem; color: rgba(230, 57, 70, 0.08); line-height: 1; }
-.yt-card h3 { font-size: 1.6rem; margin: 0; }
-.yt-card .hand { font-size: 1.5rem; color: var(--red-500); }
+/* single admin-added lecture: keep the card at a sane width instead of stretching */
+.lecture-grid--single { grid-template-columns: minmax(0, 720px); }
+.lecture--static { cursor: default; }
+.lecture--static:hover img { transform: none; }
 
 /* ---------- Faculty ---------- */
 .faculty-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
@@ -876,7 +865,6 @@ body.lock { overflow: hidden; }
   .testi-card blockquote { font-size: 1.02rem; }
   .journey { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-  .why-photo .name-plate { left: 10px; }
   .why-photo .stamp { width: 104px; height: 104px; right: 6px; }
   .why-photo .stamp b { font-size: 1.7rem; }
   .why-photo .stamp text { font-size: 9px; letter-spacing: 2.4px; }

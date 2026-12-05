@@ -6,6 +6,7 @@ export type CategoryId = "jee" | "neet" | "cet" | "boards" | "foundation";
 
 export interface Notice { text: string; href: string }
 export interface Slide { img: string; kicker: string; title: string; video: string }
+export interface Lecture { img: string; title: string; subtitle: string; badge: string; video: string }
 export interface Category { id: CategoryId; label: string; short: string; desc: string; color: string }
 export interface Course {
   cat: CategoryId; title: string; for: string; duration: string; mode: string; start: string; batch: string;

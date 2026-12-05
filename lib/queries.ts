@@ -5,7 +5,7 @@ import { asc, desc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { formatDate, timeAgo } from "@/lib/utils";
 import type {
-  Category, Course, Faculty, Founder, Faq, Letter, Notice, Post, Poster, Review, ReviewSummary, SiteInfo, Slide, Stat, Topper, VideoStory,
+  Category, Course, Faculty, Founder, Faq, Lecture, Letter, Notice, Post, Poster, Review, ReviewSummary, SiteInfo, Slide, Stat, Topper, VideoStory,
 } from "@/lib/types";
 
 /* One hour fallback; admin mutations call revalidateTag with these keys. */
@@ -16,6 +16,7 @@ const TAGS = {
   toppers: "toppers",
   resultStats: "result-stats",
   slides: "slides",
+  lectures: "lectures",
   videoStories: "video-stories",
   letters: "letters",
   reviews: "reviews",
@@ -133,6 +134,22 @@ export const getSlides = () =>
     },
     ["slides"],
     { tags: [TAGS.slides], revalidate: REVALIDATE }
+  )();
+
+export const getLectures = () =>
+  unstable_cache(
+    async (): Promise<Lecture[]> => {
+      const rows = await db.query.lectures.findMany({
+        where: eq(schema.lectures.published, true),
+        with: { image: true },
+        orderBy: [asc(schema.lectures.sortOrder)],
+      });
+      return rows
+        .filter((r) => r.image?.url)
+        .map((r) => ({ img: r.image!.url, title: r.title, subtitle: r.subtitle, badge: r.badge, video: r.videoUrl }));
+    },
+    ["lectures"],
+    { tags: [TAGS.lectures], revalidate: REVALIDATE }
   )();
 
 export const getVideoStories = () =>

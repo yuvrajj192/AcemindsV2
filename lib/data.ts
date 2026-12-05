@@ -27,7 +27,7 @@ export const ACE: SiteData = {
     address: "Ace Minds Private Tutorials, Your Centre Address, City – 400000",
     hours: "Mon – Sat · 8:00 AM – 8:00 PM",
     mapEmbed: "https://www.google.com/maps?q=India&output=embed",
-    youtube: "https://www.youtube.com/@aceminds",
+    youtube: "https://www.youtube.com/@AceMindsIITMedical",
     instagram: "https://www.instagram.com/aceminds",
     facebook: "https://www.facebook.com/aceminds",
     brochure: "#brochure",

@@ -19,6 +19,7 @@ const NAV: NavSection[] = [
       { href: "/admin/faculty", label: "Faculty" },
       { href: "/admin/founders", label: "Founders" },
       { href: "/admin/slides", label: "Sliders" },
+      { href: "/admin/lectures", label: "Lectures" },
       { href: "/admin/posters", label: "Posters" },
       { href: "/admin/faqs", label: "FAQs" },
       { href: "/admin/notices", label: "Notice ticker" },

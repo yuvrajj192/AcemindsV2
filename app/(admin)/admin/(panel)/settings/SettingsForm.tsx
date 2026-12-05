@@ -93,7 +93,7 @@ export function SettingsForm({ initial }: { initial: SiteInfo }) {
       <div className="frm__grid">
         <label className="frm__field frm__field--full">
           <span>YouTube URL</span>
-          <input name="youtube" defaultValue={initial.youtube} maxLength={300} placeholder="https://www.youtube.com/@aceminds" />
+          <input name="youtube" defaultValue={initial.youtube} maxLength={300} placeholder="https://www.youtube.com/@AceMindsIITMedical" />
         </label>
         <label className="frm__field frm__field--full">
           <span>Instagram URL</span>
