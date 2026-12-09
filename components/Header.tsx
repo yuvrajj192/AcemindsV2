@@ -46,7 +46,7 @@ export function Header({ site: S, categories }: { site: SiteInfo; categories: Ca
         <div className="container">
           <div className="topbar-note">
             <span className="pulse-dot" />
-            <span>Admissions open · 2026–28 batches</span>
+            <span>Admissions open · 2027–2028 batches</span>
           </div>
           <div className="topbar-links">
             <a href={`tel:${S.phoneRaw}`}><Icon.phone />{S.phone}</a>
@@ -101,7 +101,17 @@ export function Header({ site: S, categories }: { site: SiteInfo; categories: Ca
               <span className="ico"><Icon.phone /></span>
               <span><small>Talk to a counsellor</small><strong>{S.phone}</strong></span>
             </a>
-            <button className="btn btn-gold btn-sm" type="button" onClick={() => enquire({ brochure: true })}><Icon.download /> Brochure</button>
+            {S.brochure && !S.brochure.startsWith("#") ? (
+              <a
+                className="btn btn-gold btn-sm"
+                href={S.brochure}
+                {...(/^https?:/i.test(S.brochure) ? { target: "_blank", rel: "noopener" } : { download: true })}
+              >
+                <Icon.download /> Brochure
+              </a>
+            ) : (
+              <button className="btn btn-gold btn-sm" type="button" onClick={() => enquire({ brochure: true })}><Icon.download /> Brochure</button>
+            )}
             <button className="menu-toggle" type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><span /></button>
           </div>
         </div>

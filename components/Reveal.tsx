@@ -23,7 +23,7 @@ export function Reveal({
 }
 
 /* Counts up from 0 when visible. */
-export function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
+export function Counter({ value, suffix = "", prefix = "" }: { value: number; suffix?: string; prefix?: string }) {
   const ref = useRef<HTMLElement>(null);
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -44,5 +44,5 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [value]);
-  return <strong ref={ref}>{n.toLocaleString("en-IN")}{suffix && <sup>{suffix}</sup>}</strong>;
+  return <strong ref={ref}>{prefix}{n.toLocaleString("en-IN")}{suffix && <sup>{suffix}</sup>}</strong>;
 }

@@ -28,7 +28,7 @@ export default async function ResultsPage() {
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="In their words" title={<>Topper <span className="tag">stories</span></>} />
-          <Reveal stagger className="story-grid">{videoStories.map((v) => <StoryCard key={v.name} v={v} />)}</Reveal>
+          <Reveal stagger className="story-grid">{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</Reveal>
         </div>
       </section>
       <CtaBand />

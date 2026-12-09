@@ -24,7 +24,7 @@ export default async function TestimonialsPage() {
             <SectionHead eyebrow="Watch" title={<>Video <span className="tag">stories</span></>} />
             <ReviewSummary s={reviewSummary} />
           </div>
-          <Reveal stagger className="story-grid">{videoStories.map((v) => <StoryCard key={v.name} v={v} />)}</Reveal>
+          <Reveal stagger className="story-grid">{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</Reveal>
         </div>
       </section>
       <section className="section section-cream">

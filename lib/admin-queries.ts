@@ -1,4 +1,4 @@
-import { and, count, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 
 const CANONICAL = ["Exam updates", "Strategy", "Concepts", "Announcements", "Toppers"];
@@ -160,4 +160,23 @@ export async function getEnquiryStats() {
     month: Number(r.month ?? 0),
     unread: Number(r.unread ?? 0),
   };
+}
+
+/* ---------- careers: jobs + applications (admin) ---------- */
+
+export async function getAdminJobs(q = "") {
+  const term = q.trim();
+  const conds = term
+    ? [or(ilike(schema.jobs.title, `%${term}%`), ilike(schema.jobs.department, `%${term}%`))]
+    : [];
+  const rows = await db.query.jobs.findMany({
+    where: conds.length ? and(...conds) : undefined,
+    orderBy: [asc(schema.jobs.sortOrder), desc(schema.jobs.createdAt)],
+  });
+  const counts = await db
+    .select({ jobId: schema.jobApplications.jobId, n: count() })
+    .from(schema.jobApplications)
+    .groupBy(schema.jobApplications.jobId);
+  const byJob = new Map(counts.map((c) => [String(c.jobId), c.n]));
+  return rows.map((r) => ({ ...r, applications: byJob.get(r.id) ?? 0 }));
 }

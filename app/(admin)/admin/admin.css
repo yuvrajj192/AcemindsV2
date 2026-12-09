@@ -1887,6 +1887,18 @@ a.dash__chip:hover {
 .pill--read { background: var(--cream-100); color: var(--muted); }
 .pill--replied { background: rgba(22, 163, 74, 0.13); color: var(--green-700, #15803d); }
 
+/* application statuses */
+.pill--review { background: rgba(224, 165, 22, 0.14); color: #9a6b00; }
+.pill--shortlisted { background: rgba(124, 58, 237, 0.12); color: #6d28d9; }
+.pill--interview { background: rgba(8, 145, 178, 0.13); color: #0e7490; }
+.pill--selected { background: rgba(22, 163, 74, 0.13); color: var(--green-700, #15803d); }
+.pill--rejected { background: rgba(220, 38, 38, 0.11); color: #b91c1c; }
+.pill--live { background: rgba(22, 163, 74, 0.13); color: var(--green-700, #15803d); }
+
+/* application detail */
+.eq-card dl dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+.eq-card dl dd { margin: 0; font-weight: 600; word-break: break-word; }
+
 .eq-when {
   white-space: nowrap;
   color: var(--muted);

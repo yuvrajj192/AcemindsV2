@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "IIT alumni faculty",
     "Ace Minds",
   ],
-  icons: { icon: "/img/favicon.svg" },
+  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
   openGraph: {
     locale: "en_IN",
     alternateLocale: "en_US",

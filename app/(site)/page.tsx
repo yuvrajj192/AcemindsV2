@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icons";
 import { Counter, Reveal } from "@/components/Reveal";
 import { EnquireButton, VideoButton } from "@/components/ui";
 import { FacultyCard, LetterCard, PostCard, ReviewCard, ReviewSummary } from "@/components/Cards";
-import { Accordion, CourseExplorer, CourseFinder, HeroSlider, StoryCard, ToppersSlider, Trajectory } from "@/components/Interactive";
+import { Accordion, CourseExplorer, CourseFinder, HeroSlider, StoryCard, ToppersSlider } from "@/components/Interactive";
 import { ArrowLink, SectionHead } from "@/components/Sections";
 import {
   getCourses, getFaculty, getFaqs, getLetters, getPublishedPosts, getReviewSummary, getReviews,
@@ -16,7 +16,7 @@ export const metadata = { alternates: { canonical: "/" } };
 
 /* Static marketing strip — not admin-managed. */
 const pillars: Pillar[] = [
-  { icon: "target", title: "Personal Attention", text: "Max 30 per batch" },
+  { icon: "target", title: "Personal Attention", text: "Max 25 per batch" },
   { icon: "cap", title: "IIT Alumni Mentors", text: "Taught by toppers" },
   { icon: "clipboard", title: "Weekly Tests", text: "With rank analysis" },
   { icon: "heart", title: "Student-First", text: "Same-day doubt solving" },
@@ -81,7 +81,7 @@ export default async function Home() {
         <div className="hero-ghost" aria-hidden="true">AM</div>
         <div className="container">
           <div className="hero-copy">
-            <span className="hero-hand">Physics made simple.</span>
+            <span className="hero-hand">Science made simple.</span>
             <h1 className="display">
               <span className="line"><span>Learn from</span></span>
               <span className="line"><span><span className="boxed">IITians.</span></span></span>
@@ -111,7 +111,7 @@ export default async function Home() {
                 <span style={{ background: "#f28c28" }}>RD</span><span style={{ background: "#16315f" }}>+</span>
               </div>
               <p>
-                <strong>2,500+ students</strong> mentored since {S.founded}
+                <strong>250+ students</strong> mentored since {S.founded}
                 <br />
                 <span className="exam-pill hero-exams">JEE <i>|</i> NEET <i>|</i> CET <i>|</i> BOARDS</span>
               </p>
@@ -119,18 +119,11 @@ export default async function Home() {
           </div>
 
           <div className="hero-visual">
-            <Trajectory />
             <HeroSlider slides={slides} />
             <div className="float-chip c1">
               <span className="ico" style={{ background: "#fff4d1", color: "#e0a516" }}><Icon.trophy /></span>
               <span><strong>120+</strong><small>IIT &amp; NIT selections</small></span>
             </div>
-            <div className="float-chip c2">
-              <span className="ico" style={{ background: "#e8f1fe", color: "#2e7bea" }}><Icon.star /></span>
-              <span><strong>{reviewSummary.rating} / 5</strong><small>{reviewSummary.count}+ Google reviews</small></span>
-            </div>
-            <span className="formula-chip f1" aria-hidden="true">P = W / t</span>
-            <span className="formula-chip f2" aria-hidden="true">y = x tanθ − gx²/2u²cos²θ</span>
           </div>
         </div>
       </section>
@@ -140,13 +133,13 @@ export default async function Home() {
         <div className="container">
           <Reveal className="stats-grid">
             {[
-              { v: 10, s: "+", l: "Years of IIT-grade teaching" },
-              { v: 2500, s: "+", l: "Students mentored" },
-              { v: 340, s: "+", l: "Students above 95 percentile" },
-              { v: 30, s: "", l: "Max students per batch" },
+              { v: 10, s: "+", p: "", l: "Years of IIT-grade teaching" },
+              { v: 250, s: "+", p: "", l: "Students mentored" },
+              { v: 100, s: "", p: "~", l: "Students above 95 percentile" },
+              { v: 25, s: "", p: "", l: "Max students per batch" },
             ].map((x) => (
               <div className="stat" key={x.l}>
-                <div><Counter value={x.v} suffix={x.s} /><span>{x.l}</span></div>
+                <div><Counter value={x.v} suffix={x.s} prefix={x.p} /><span>{x.l}</span></div>
               </div>
             ))}
           </Reveal>
@@ -237,7 +230,7 @@ export default async function Home() {
                 { i: <Icon.bulb />, t: "Concept based", d: "Every formula is derived on the board — understand once, apply anywhere." },
                 { i: <Icon.clipboard />, t: "Step-by-step solutions", d: "Daily practice problems with fully worked solutions and video explanations." },
                 { i: <Icon.target />, t: "Exam focused", d: "Weekly tests in the exact JEE / NEET / CET pattern, with rank and error analysis." },
-                { i: <Icon.users />, t: "Small batches, real mentors", d: "Max 30 students. Your mentor knows your name, your weak chapters and your goals." },
+                { i: <Icon.users />, t: "Small batches, real mentors", d: "Max 25 students. Your mentor knows your name, your weak chapters and your goals." },
               ].map((f) => (
                 <div className="feature" key={f.t}><span className="ico">{f.i}</span><div><h4>{f.t}</h4><p>{f.d}</p></div></div>
               ))}
@@ -293,7 +286,7 @@ export default async function Home() {
             <SectionHead eyebrow="Student stories" title={<>Hear it from <span className="tag">our achievers</span></>} />
             <ReviewSummary s={reviewSummary} />
           </div>
-          <Reveal stagger className="story-grid">{videoStories.map((v) => <StoryCard key={v.name} v={v} />)}</Reveal>
+          <Reveal stagger className="story-grid">{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</Reveal>
 
           <div className="section-head center" style={{ margin: "90px auto 40px" }}>
             <span className="hand letters-title">Notes they left for Sir…</span>
@@ -350,7 +343,7 @@ export default async function Home() {
           <Reveal className="cta-band">
             <div>
               <span className="hand">Your seat is waiting</span>
-              <h2 className="display">Admissions open for <span className="nowrap" style={{ color: "var(--gold-400)" }}>2026–28</span></h2>
+              <h2 className="display">Admissions open for <span className="nowrap" style={{ color: "var(--gold-400)" }}>2027–2028</span></h2>
               <p>Attend a free demo class and get a personalised study plan from an IIT alumnus.</p>
             </div>
             <div className="cta-actions">

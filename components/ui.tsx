@@ -121,6 +121,7 @@ export function UIProvider({ children, site, courses }: { children: ReactNode; s
   const closeEnq = useCallback(() => setEnq(null), []);
   const closeVideo = useCallback(() => setVideo(null), []);
   const videoEmbed = toYouTubeEmbed(video || "");
+  const directVideo = video && !/youtu/i.test(video) ? video : null;
 
   return (
     <Ctx.Provider value={{ enquire, playVideo }}>
@@ -140,19 +141,23 @@ export function UIProvider({ children, site, courses }: { children: ReactNode; s
         </div>
         <div className="modal-main">
           <span className="eyebrow">Free counselling</span>
-          <h3 style={{ fontSize: "1.6rem", marginBottom: 18 }}>{enq?.brochure ? "Get the 2026–27 brochure" : "Tell us about the student"}</h3>
+          <h3 style={{ fontSize: "1.6rem", marginBottom: 18 }}>{enq?.brochure ? "Get the 2027–2028 brochure" : "Tell us about the student"}</h3>
           <EnquiryForm key={formKey} id="m" source={enq?.brochure ? "brochure" : "modal"} defaultCourse={enq?.course} courses={courses} />
         </div>
       </Modal>
 
       <Modal open={!!video} onClose={closeVideo} label="Video" className="video-box">
-        {videoEmbed && (
-          <iframe
-            src={`${videoEmbed}${videoEmbed.includes("?") ? "&" : "?"}autoplay=1&rel=0`}
-            title="Ace Minds video"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
+        {directVideo ? (
+          <video src={directVideo} controls autoPlay playsInline preload="metadata" />
+        ) : (
+          videoEmbed && (
+            <iframe
+              src={`${videoEmbed}${videoEmbed.includes("?") ? "&" : "?"}autoplay=1&rel=0`}
+              title="Ace Minds video"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          )
         )}
       </Modal>
 

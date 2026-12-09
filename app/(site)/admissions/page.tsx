@@ -6,7 +6,7 @@ import { getCourses } from "@/lib/queries";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/admissions" },
-  title: "Admissions 2026–28 · Process & Free Counselling",
+  title: "Admissions 2027–2028 · Process & Free Counselling",
   description: "Admission process and free academic counselling at Ace Minds.",
 };
 
@@ -14,7 +14,7 @@ export default async function AdmissionsPage() {
   const courses = await getCourses();
   return (
     <>
-      <PageHero crumb="Admissions" title={<>Admissions <span className="gold">2026–28</span> are open</>} text="Four simple steps from enquiry to your first class — book a free demo and talk to a counsellor today." big="26" hand="limited seats per batch" />
+      <PageHero crumb="Admissions" title={<>Admissions <span className="gold">2027–2028</span> are open</>} text="Four simple steps from enquiry to your first class — book a free demo and talk to a counsellor today." big="25" hand="limited seats per batch" />
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="How to join" title={<>Admission in <span className="tag">4 steps</span></>} />
@@ -23,7 +23,7 @@ export default async function AdmissionsPage() {
               ["Enquire", "Fill the form or call us. A counsellor calls you back within 24 hours."],
               ["Demo + diagnostic", "Attend a free live class and a short diagnostic test."],
               ["Counselling", "One-on-one session with a mentor to pick the right batch."],
-              ["Enrol", "Complete the paperwork, collect your study kit and start."],
+              ["Enroll", "Complete the paperwork, collect your study kit and start."],
             ].map(([t, d], i) => <div className="step-card" key={t}><div className="n">0{i + 1}</div><h4>{t}</h4><p>{d}</p></div>)}
           </Reveal>
         </div>

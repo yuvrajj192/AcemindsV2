@@ -14,7 +14,7 @@ export interface Course {
 }
 export interface Topper { name: string; exam: string; year: number; rank: string; score: string; college: string; cat: CategoryId; img?: string }
 export interface Stat { value: number; suffix: string; label: string }
-export interface VideoStory { name: string; batch: string; headline: string; lines: string[]; video: string }
+export interface VideoStory { name: string; batch: string; headline: string; designation?: string; lines: string[]; video: string; cover?: string }
 export interface Letter { name: string; tag: string; text: string }
 export interface Review { name: string; role: string; when: string; text: string }
 export interface Faculty { name: string; role: string; edu: string; exp: string; subject: string; img?: string; tags: string[]; bio: string; founder?: boolean }
@@ -23,6 +23,11 @@ export interface Pillar { icon: "target" | "cap" | "clipboard" | "heart"; title:
 export interface Poster { theme: "p-gold" | "p-navy" | "p-cream"; date: string; title: string; text: string; cta: string; href: string; deco: string }
 export interface Faq { q: string; a: string }
 export interface Post { slug: string; cat: string; date: string; read: string; title: string; excerpt: string; color: string; img?: string; html?: string; paragraphs?: string[] }
+export interface Job {
+  slug: string; title: string; department: string; employmentType: string; location: string;
+  experience: string; description: string; skills: string[]; responsibilities: string[];
+  deadline: string | null;
+}
 
 export interface SiteInfo {
   name: string; tagline: string; initiative: string; domain: string; phone: string; phoneRaw: string; whatsapp: string;

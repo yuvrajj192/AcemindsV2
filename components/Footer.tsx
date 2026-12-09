@@ -12,7 +12,7 @@ export function Footer({ site: S, categories }: { site: SiteInfo; categories: Ca
             <Link href="/" className="brand"><Logo /><span className="brand-text"><span className="brand-name">ACE MINDS</span><span className="brand-sub">{S.tagline} · {S.initiative}</span></span></Link>
             <p>
               Small batches, IIT alumni mentors and concept-first teaching for JEE, NEET, MHT-CET, Boards and Foundation.{" "}
-              <span className="hand" style={{ color: "var(--gold-400)", fontSize: "1.3rem" }}>Physics made simple.</span>
+              <span className="hand" style={{ color: "var(--gold-400)", fontSize: "1.3rem" }}>Science made simple.</span>
             </p>
             <div className="socials">
               <a href={S.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon.youtube /></a>
@@ -45,7 +45,7 @@ export function Footer({ site: S, categories }: { site: SiteInfo; categories: Ca
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Ace Minds Private Tutorials · {S.domain}</span>
-          <span><Link href="/contact">Careers</Link> &nbsp;·&nbsp; <Link href="/admissions">Admissions</Link> &nbsp;·&nbsp; <Link href="/blog">Exam news</Link></span>
+          <span><Link href="/careers">Careers</Link> &nbsp;·&nbsp; <Link href="/admissions">Admissions</Link> &nbsp;·&nbsp; <Link href="/blog">Exam news</Link></span>
         </div>
         <p className="footer-credit">
           Designed by Yuvraj from{" "}

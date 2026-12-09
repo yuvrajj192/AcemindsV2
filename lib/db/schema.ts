@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm";
-import { boolean, index, integer, jsonb, numeric, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, date, index, integer, jsonb, numeric, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 /* Every content table shares this tail. */
 const stamps = {
@@ -98,8 +98,13 @@ export const videoStories = pgTable("video_stories", {
   name: text("name").notNull(),
   batch: text("batch").notNull(),
   headline: text("headline").notNull(),
+  designation: text("designation").notNull().default(""),
   lines: text("lines").array().notNull().default([]),
+  /* direct video file URL (mp4/webm uploaded in Admin → Testimonials → Stories);
+     legacy rows may still hold a YouTube URL */
   videoUrl: text("video_url").notNull(),
+  videoKey: text("video_key").notNull().default(""),
+  coverId: uuid("cover_id").references(() => media.id, { onDelete: "set null" }),
   ...listMeta,
   ...stamps,
 });
@@ -276,6 +281,56 @@ export const siteSettings = pgTable("site_settings", {
   founded: integer("founded").notNull(),
 });
 
+/* Careers — job openings managed in Admin → Careers, listed on /careers. */
+export const jobs = pgTable("jobs", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  department: text("department").notNull().default(""),
+  employmentType: text("employment_type").notNull().default("Full-time"),
+  location: text("location").notNull().default(""),
+  experience: text("experience").notNull().default(""),
+  description: text("description").notNull().default(""),
+  skills: text("skills").array().notNull().default([]),
+  responsibilities: text("responsibilities").array().notNull().default([]),
+  deadline: date("deadline"),
+  closed: boolean("closed").notNull().default(false),
+  ...listMeta,
+  ...stamps,
+});
+
+/* Job applications — submitted from /careers/[slug] (resume PDF stored in R2
+   under resumes/); managed in Admin → Applications. */
+export const jobApplications = pgTable(
+  "job_applications",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    jobId: uuid("job_id").references(() => jobs.id, { onDelete: "set null" }),
+    position: text("position").notNull(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone").notNull(),
+    location: text("location").notNull().default(""),
+    experience: text("experience").notNull().default(""),
+    skills: text("skills").notNull().default(""),
+    linkedin: text("linkedin").notNull().default(""),
+    portfolio: text("portfolio").notNull().default(""),
+    coverLetter: text("cover_letter").notNull().default(""),
+    resumeKey: text("resume_key").notNull(),
+    resumeUrl: text("resume_url").notNull(),
+    status: text("status", { enum: ["new", "review", "shortlisted", "interview", "selected", "rejected"] })
+      .notNull()
+      .default("new"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull().$onUpdate(() => new Date()),
+  },
+  (t) => [
+    index("job_applications_status_idx").on(t.status),
+    index("job_applications_job_id_idx").on(t.jobId),
+    index("job_applications_created_at_idx").on(t.createdAt),
+  ]
+);
+
 export const categoriesRelations = relations(categories, ({ many }) => ({
   courses: many(courses),
   toppers: many(toppers),
@@ -309,4 +364,16 @@ export const foundersRelations = relations(founders, ({ one }) => ({
 export const postsRelations = relations(posts, ({ one }) => ({
   cover: one(media, { fields: [posts.mediaId], references: [media.id] }),
   author: one(users, { fields: [posts.authorId], references: [users.id] }),
+}));
+
+export const videoStoriesRelations = relations(videoStories, ({ one }) => ({
+  cover: one(media, { fields: [videoStories.coverId], references: [media.id] }),
+}));
+
+export const jobsRelations = relations(jobs, ({ many }) => ({
+  applications: many(jobApplications),
+}));
+
+export const jobApplicationsRelations = relations(jobApplications, ({ one }) => ({
+  job: one(jobs, { fields: [jobApplications.jobId], references: [jobs.id] }),
 }));

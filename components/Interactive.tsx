@@ -177,7 +177,9 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
       </div>
       <div className="hero-slide-caption">
         <div key={i} className="cap-text"><small>{active.kicker}</small><h3>{active.title}</h3></div>
-        <button className="play-btn" type="button" aria-label="Play lecture" onClick={() => playVideo(active.video)}><Icon.play /></button>
+        {active.video ? (
+          <button className="play-btn" type="button" aria-label="Play lecture" onClick={() => playVideo(active.video)}><Icon.play /></button>
+        ) : null}
       </div>
       <div className="hero-dots">
         {slides.map((_, k) => <button key={`${k}-${k === i ? i : "x"}`} type="button" aria-label={`Slide ${k + 1}`} className={k === i ? "active" : ""} onClick={() => setI(k)} />)}
@@ -186,25 +188,9 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
   );
 }
 
-/* ---------- Hero projectile doodle ---------- */
-// Pure SVG animation (no JS loop): the ball flies the arc in 3s, then hides for 0.6s and repeats.
-export function Trajectory() {
-  return (
-    <svg className="trajectory" viewBox="0 0 600 140" preserveAspectRatio="none" aria-hidden="true">
-      <path id="hero-arc" className="arc" d="M10 135 Q 300 -120 590 135" />
-      <circle className="ball" r="8">
-        <animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.833;1" calcMode="linear">
-          <mpath href="#hero-arc" />
-        </animateMotion>
-        <animate attributeName="opacity" dur="3.6s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.83;0.84;1" />
-      </circle>
-    </svg>
-  );
-}
-
 /* ---------- Course finder ---------- */
 const classes = [["8", "Class 8"], ["9", "Class 9"], ["10", "Class 10"], ["11", "Class 11"], ["12", "Class 12"], ["drop", "Dropper"]];
-const goals: [CategoryId, string][] = [["jee", "IIT-JEE"], ["neet", "NEET"], ["cet", "MHT-CET"], ["boards", "Board exams"]];
+const goals: [CategoryId, string][] = [["jee", "IIT-JEE"], ["neet", "NEET"], ["cet", "MHT-CET"], ["boards", "Board exams"], ["foundation", "Foundation"]];
 
 export function CourseFinder({ kicker, title, text, courses }: { kicker: string; title: ReactNode; text: string; courses: Course[] }) {
   const { enquire } = useUI();
@@ -212,7 +198,7 @@ export function CourseFinder({ kicker, title, text, courses }: { kicker: string;
   const [goal, setGoal] = useState<CategoryId>();
   const pick = useMemo(() => {
     if (!cls || !goal) return null;
-    if (["8", "9", "10"].includes(cls)) return courses.find((x) => x.cat === "foundation");
+    if (goal === "foundation" || ["8", "9", "10"].includes(cls)) return courses.find((x) => x.cat === "foundation");
     if (goal === "boards") return courses.find((x) => x.cat === "boards");
     const list = courses.filter((x) => x.cat === goal);
     return (cls === "11" ? list[0] : list[1]) || list[0];
@@ -277,13 +263,48 @@ export function Accordion({ faqs, limit }: { faqs: Faq[]; limit?: number }) {
 /* ---------- Video story card ---------- */
 export function StoryCard({ v }: { v: VideoStory }) {
   const { playVideo } = useUI();
+  const [playing, setPlaying] = useState(false);
+  const direct = !!v.video && !/youtu/i.test(v.video);
+  const coverStyle = v.cover
+    ? ({ ["--cover" as string]: `url(${v.cover})` } as React.CSSProperties)
+    : undefined;
+
+  // direct uploads play right inside the card — no modal, no iframe
+  if (playing && direct) {
+    return (
+      <div className={`story-card story-card--playing${v.cover ? " story-card--cover" : ""}`} style={coverStyle}>
+        <video
+          className="story-video"
+          src={v.video}
+          poster={v.cover}
+          controls
+          autoPlay
+          playsInline
+          preload="metadata"
+          onEnded={() => setPlaying(false)}
+        />
+      </div>
+    );
+  }
+
+  const onClick = () => (direct ? setPlaying(true) : playVideo(v.video));
+  const meta = v.designation || v.batch;
+
   return (
-    <button className="story-card" type="button" onClick={() => playVideo(v.video)} aria-label={`Play ${v.name}'s story`}>
+    <button
+      className={`story-card${v.cover ? " story-card--cover" : ""}`}
+      style={coverStyle}
+      type="button"
+      onClick={onClick}
+      aria-label={`Play ${v.name}'s story`}
+    >
       <span className="story-head">Student story</span>
       <span className="story-stat"><b>{v.headline}</b>{v.lines.map((l) => <span key={l}>{l}</span>)}</span>
-      <span className="story-face" style={{ ["--c" as string]: colorFor(v.name) }}>{initials(v.name)}</span>
+      {v.cover ? null : (
+        <span className="story-face" style={{ ["--c" as string]: colorFor(v.name) }}>{initials(v.name)}</span>
+      )}
       <span className="play-btn"><Icon.play /></span>
-      <span className="story-name">{v.name} <small>{v.batch}</small></span>
+      <span className="story-name">{v.name} <small>{meta}</small></span>
     </button>
   );
 }

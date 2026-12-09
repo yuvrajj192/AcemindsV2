@@ -28,6 +28,13 @@ const NAV: NavSection[] = [
   },
   { section: "Blog", items: [{ href: "/admin/posts", label: "Posts" }] },
   {
+    section: "Careers",
+    items: [
+      { href: "/admin/jobs", label: "Jobs" },
+      { href: "/admin/applications", label: "Applications" },
+    ],
+  },
+  {
     section: "Library",
     items: [
       { href: "/admin/media", label: "Media" },

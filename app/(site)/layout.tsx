@@ -14,7 +14,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     name: "Ace Minds",
     alternateName: "Ace Minds Private Tutorials",
     url: "https://aceminds.in",
-    logo: "https://aceminds.in/img/favicon.svg",
+    logo: "https://aceminds.in/acelogo.jpeg",
     description:
       "An IIT alumni initiative offering small-batch coaching for IIT-JEE, NEET, MHT-CET, Board exams and Foundation students.",
     email: site.email,

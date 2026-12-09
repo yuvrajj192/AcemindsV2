@@ -5,6 +5,15 @@ import { eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getSession } from "@/lib/session";
 import { isYouTubeUrl, toYouTubeEmbed } from "@/lib/youtube";
+import { presignUpload, deleteObject, publicUrlFor } from "@/lib/r2";
+import { randomUUID } from "crypto";
+
+const VIDEO_TYPES: Record<string, string> = {
+  "video/mp4": "mp4",
+  "video/webm": "webm",
+  "video/quicktime": "mov",
+};
+const MAX_VIDEO_BYTES = 300 * 1024 * 1024; // 300 MB
 
 async function requireStaff() {
   const user = await getSession();
@@ -17,6 +26,25 @@ function text(fd: FormData, key: string, fallback = "") {
 }
 
 export type SaveResult = { ok: true; id: string } | { ok: false; error: string };
+export type VideoTicket =
+  | { ok: true; key: string; uploadUrl: string; publicUrl: string }
+  | { ok: false; error: string };
+
+/** Presigned PUT for a story video file — the browser uploads straight to R2. */
+export async function requestStoryVideoUpload(filename: string, mimeType: string, size: number): Promise<VideoTicket> {
+  try {
+    await requireStaff();
+    const ext = VIDEO_TYPES[mimeType] || (filename.toLowerCase().match(/\.(mp4|webm|mov)$/) || [])[1];
+    if (!ext) return { ok: false, error: "Use an MP4, WebM or MOV video file." };
+    if (!size || size > MAX_VIDEO_BYTES) return { ok: false, error: "Video must be 300 MB or smaller." };
+    const month = new Date().toISOString().slice(0, 7);
+    const key = `stories/${month}/${randomUUID()}.${ext}`;
+    const uploadUrl = await presignUpload(key, mimeType || `video/${ext}`);
+    return { ok: true, key, uploadUrl, publicUrl: publicUrlFor(key) };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Upload failed." };
+  }
+}
 
 export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
   try {
@@ -25,10 +53,21 @@ export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
     const batch = text(fd, "batch");
     const headline = text(fd, "headline");
     const rawVideo = text(fd, "videoUrl");
+    const videoKey = text(fd, "videoKey"); // set by the client after uploading a file
+    const coverId = text(fd, "coverId");
     if (!name || !batch || !headline) return { ok: false, error: "Name, batch and headline are required." };
-    if (!rawVideo) return { ok: false, error: "Video link is required." };
-    const videoUrl = toYouTubeEmbed(rawVideo);
-    if (!isYouTubeUrl(rawVideo)) return { ok: false, error: "Please paste a valid YouTube link." };
+
+    // direct uploaded file (client already PUT it to R2) OR a YouTube link
+    let videoUrl: string;
+    if (videoKey) {
+      videoUrl = publicUrlFor(videoKey);
+    } else if (rawVideo && isYouTubeUrl(rawVideo)) {
+      videoUrl = toYouTubeEmbed(rawVideo);
+    } else if (rawVideo && /^https:\/\/.+\.(mp4|webm|mov)(\?.*)?$/i.test(rawVideo)) {
+      videoUrl = rawVideo;
+    } else {
+      return { ok: false, error: "Upload a video file or paste a valid YouTube link." };
+    }
 
     const lines = text(fd, "lines")
       .split("\n")
@@ -39,8 +78,11 @@ export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
       name,
       batch,
       headline,
+      designation: text(fd, "designation").slice(0, 140),
       lines,
       videoUrl,
+      videoKey: videoKey || "",
+      coverId: coverId || null,
       sortOrder: Number(fd.get("sortOrder") || 0),
       published: fd.get("published") === "on",
     };
@@ -48,7 +90,16 @@ export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
     const id = text(fd, "id");
     let savedId = id;
     if (id) {
+      // if replacing an uploaded file, clean up the old object
+      const prev = await db.query.videoStories.findFirst({ where: eq(schema.videoStories.id, id) });
       await db.update(schema.videoStories).set(values).where(eq(schema.videoStories.id, id));
+      if (prev?.videoKey && prev.videoKey !== videoKey) {
+        try {
+          await deleteObject(prev.videoKey);
+        } catch {
+          /* best effort */
+        }
+      }
     } else {
       const [row] = await db.insert(schema.videoStories).values(values).returning({ id: schema.videoStories.id });
       savedId = row.id;
@@ -66,7 +117,15 @@ export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
 
 export async function deleteVideoStory(id: string): Promise<void> {
   await requireStaff();
+  const row = await db.query.videoStories.findFirst({ where: eq(schema.videoStories.id, id) });
   await db.delete(schema.videoStories).where(eq(schema.videoStories.id, id));
+  if (row?.videoKey) {
+    try {
+      await deleteObject(row.videoKey);
+    } catch {
+      /* best effort */
+    }
+  }
   updateTag("video-stories");
   revalidatePath("/admin/testimonials");
   revalidatePath("/");

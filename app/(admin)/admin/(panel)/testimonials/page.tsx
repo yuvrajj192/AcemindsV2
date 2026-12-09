@@ -55,6 +55,7 @@ export default async function TestimonialsAdminPage({ searchParams }: { searchPa
                 const id = s.videoUrl.includes("youtube.com/embed/")
                   ? s.videoUrl.split("/embed/")[1]?.split(/[?&]/)[0]
                   : null;
+                const uploaded = !id && /^https:\/\//.test(s.videoUrl);
                 return (
                   <tr key={s.id}>
                     <td>{s.name}</td>
@@ -65,6 +66,8 @@ export default async function TestimonialsAdminPage({ searchParams }: { searchPa
                         <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">
                           YouTube ↗
                         </a>
+                      ) : uploaded ? (
+                        <a href={s.videoUrl} target="_blank" rel="noopener">Uploaded file ↗</a>
                       ) : (
                         <span style={{ opacity: 0.55 }}>{s.videoUrl || "—"}</span>
                       )}

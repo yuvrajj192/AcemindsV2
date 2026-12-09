@@ -36,7 +36,7 @@ export const ACE: SiteData = {
 
   // Rolling exam/news ticker
   notices: [
-    { text: "Admissions open for 2026–28 JEE / NEET two-year batch", href: "/admissions" },
+    { text: "Admissions open for 2027–2028 JEE / NEET two-year batch", href: "/admissions" },
     { text: "JEE Main 2027 session-1 dates announced — read the analysis", href: "/blog" },
     { text: "Free Physics demo class every Saturday with Deepak Sir", href: "/contact" },
     { text: "New crash course for MHT-CET starting next month", href: "/courses?cat=cet" }
@@ -61,12 +61,12 @@ export const ACE: SiteData = {
   courses: [
     {
       cat: "jee", title: "JEE Two-Year Classroom", for: "Students moving into Class 11", duration: "2 Years", mode: "Classroom",
-      start: "April & June batches", batch: "Max 30 students", badge: "Most popular", hot: true, seats: 8,
+      start: "April & June batches", batch: "Max 25 students", badge: "Most popular", hot: true, seats: 8,
       features: ["Complete Main + Advanced syllabus", "Weekly tests with All-India ranking", "1:1 doubt slots with IIT alumni", "Printed modules + DPPs"]
     },
     {
       cat: "jee", title: "JEE One-Year Target", for: "Class 12 & dropper students", duration: "1 Year", mode: "Classroom + Online",
-      start: "June batch", batch: "Max 30 students", badge: "Droppers", seats: 12,
+      start: "June batch", batch: "Max 25 students", badge: "Droppers", seats: 12,
       features: ["Fast-track syllabus completion", "40+ full-length mock tests", "Rank-improvement mentoring", "Previous-year paper drills"]
     },
     {
@@ -154,7 +154,7 @@ export const ACE: SiteData = {
 
   // Hero feature strip
   pillars: [
-    { icon: "target", title: "Personal Attention", text: "Max 30 per batch" },
+    { icon: "target", title: "Personal Attention", text: "Max 25 per batch" },
     { icon: "cap", title: "IIT Alumni Mentors", text: "Taught by toppers" },
     { icon: "clipboard", title: "Weekly Tests", text: "With rank analysis" },
     { icon: "heart", title: "Student-First", text: "Same-day doubt solving" }
@@ -164,7 +164,7 @@ export const ACE: SiteData = {
   posters: [
     { theme: "p-navy", date: "Saturdays · 11 AM", title: "Free Physics Demo", text: "Sit in a live class with Deepak Sir before you join.", cta: "Book a seat", href: "#enquire", deco: "P" },
     { theme: "p-cream", date: "Starting soon", title: "CET Crash Course", text: "45 days · 15 full mocks · formula booklet included.", cta: "View course", href: "/courses?cat=cet", deco: "45" },
-    { theme: "p-gold", date: "2026–28 batches", title: "Admissions Open", text: "Small batches, IIT alumni mentors — seats filling fast.", cta: "Enquire now", href: "/admissions", deco: "%" }
+    { theme: "p-gold", date: "2027–2028 batches", title: "Admissions Open", text: "Small batches, IIT alumni mentors — seats filling fast.", cta: "Enquire now", href: "/admissions", deco: "%" }
   ],
 
   // FAQs (admin: FAQs)

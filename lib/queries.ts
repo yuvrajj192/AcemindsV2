@@ -1,11 +1,11 @@
 import "server-only";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { formatDate, timeAgo } from "@/lib/utils";
 import type {
-  Category, Course, Faculty, Founder, Faq, Lecture, Letter, Notice, Post, Poster, Review, ReviewSummary, SiteInfo, Slide, Stat, Topper, VideoStory,
+  Category, Course, Faculty, Founder, Faq, Job, Lecture, Letter, Notice, Post, Poster, Review, ReviewSummary, SiteInfo, Slide, Stat, Topper, VideoStory,
 } from "@/lib/types";
 
 /* One hour fallback; admin mutations call revalidateTag with these keys. */
@@ -28,6 +28,8 @@ const TAGS = {
   posts: "posts",
   media: "media",
   enquiries: "enquiries",
+  jobs: "jobs",
+  applications: "applications",
 } as const;
 
 const REVALIDATE = 3600;
@@ -157,13 +159,54 @@ export const getVideoStories = () =>
     async (): Promise<VideoStory[]> => {
       const rows = await db.query.videoStories.findMany({
         where: eq(schema.videoStories.published, true),
+        with: { cover: true },
         orderBy: [asc(schema.videoStories.sortOrder)],
       });
-      return rows.map((r) => ({ name: r.name, batch: r.batch, headline: r.headline, lines: r.lines ?? [], video: r.videoUrl }));
+      return rows.map((r) => ({
+        name: r.name, batch: r.batch, headline: r.headline, designation: r.designation ?? "",
+        lines: r.lines ?? [], video: r.videoUrl, cover: r.cover?.url,
+      }));
     },
     ["video-stories"],
     { tags: [TAGS.videoStories], revalidate: REVALIDATE }
   )();
+
+/* Careers — open, published positions for /careers. */
+export const getJobs = () =>
+  unstable_cache(
+    async (): Promise<Job[]> => {
+      const rows = await db.query.jobs.findMany({
+        where: and(eq(schema.jobs.published, true), eq(schema.jobs.closed, false)),
+        orderBy: [asc(schema.jobs.sortOrder), desc(schema.jobs.createdAt)],
+      });
+      return rows.map((r) => ({
+        slug: r.slug, title: r.title, department: r.department, employmentType: r.employmentType,
+        location: r.location, experience: r.experience, description: r.description,
+        skills: r.skills ?? [], responsibilities: r.responsibilities ?? [], deadline: r.deadline,
+      }));
+    },
+    ["jobs"],
+    { tags: [TAGS.jobs], revalidate: REVALIDATE }
+  )();
+
+/** Single opening for /careers/[slug] — published rows only; closed ones still
+    resolve so an old link can show the "position closed" state. */
+export const getJobBySlug = (slug: string) =>
+  unstable_cache(
+    async (s: string): Promise<(Job & { id: string; closed: boolean }) | null> => {
+      const r = await db.query.jobs.findFirst({ where: eq(schema.jobs.slug, s) });
+      if (!r || !r.published) return null;
+      return {
+        id: r.id,
+        slug: r.slug, title: r.title, department: r.department, employmentType: r.employmentType,
+        location: r.location, experience: r.experience, description: r.description,
+        skills: r.skills ?? [], responsibilities: r.responsibilities ?? [], deadline: r.deadline,
+        closed: r.closed,
+      };
+    },
+    ["job-by-slug"],
+    { tags: [TAGS.jobs], revalidate: REVALIDATE }
+  )(slug);
 
 export const getLetters = () =>
   unstable_cache(
