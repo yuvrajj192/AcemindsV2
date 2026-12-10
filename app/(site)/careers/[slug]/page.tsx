@@ -5,7 +5,6 @@ import { Reveal } from "@/components/Reveal";
 import { CtaBand, PageHero } from "@/components/Sections";
 import { Icon } from "@/components/Icons";
 import { getJobBySlug } from "@/lib/queries";
-import { ApplyForm } from "./ApplyForm";
 
 export const dynamic = "force-dynamic";
 
@@ -72,7 +71,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
               {closed ? (
                 <span className="pill pill--rejected" style={{ fontSize: 13, padding: "7px 16px" }}>Position closed</span>
               ) : (
-                <a className="btn btn-gold" href="#apply">Apply Now</a>
+                <Link className="btn btn-gold" href={`/careers/${job.slug}/apply`}>Apply Now</Link>
               )}
             </div>
 
@@ -108,22 +107,20 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
               </>
             ) : null}
 
+            {closed ? null : (
+              <div className="job-apply-cta">
+                <div>
+                  <h3>Ready to apply?</h3>
+                  <p>Takes about 5 minutes — your resume PDF can fill most of it for you.</p>
+                </div>
+                <Link className="btn btn-gold" href={`/careers/${job.slug}/apply`}>Apply Now</Link>
+              </div>
+            )}
+
             <div className="help-card" style={{ marginTop: 30 }}>
               <h4>Not the right role yet?</h4>
               <p>Send your resume anyway — we build our hiring list from real applicants first.</p>
               <Link className="btn btn-ghost btn-sm" href="/careers">See all open roles</Link>
-            </div>
-          </Reveal>
-
-          <Reveal className="job-detail__side">
-            <div className="job-apply-card" id="apply">
-              <h3>Apply for this role</h3>
-              <p>Fill the form below — your resume PDF can prefill most of it automatically.</p>
-              {closed ? (
-                <p className="frm__err">This position is closed — applications are not being accepted.</p>
-              ) : (
-                <ApplyForm jobId={job.id} position={job.title} />
-              )}
             </div>
           </Reveal>
         </div>

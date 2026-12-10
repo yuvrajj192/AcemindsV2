@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LetterCard, ReviewCard, ReviewSummary } from "@/components/Cards";
-import { StoryCard } from "@/components/Interactive";
+import { StoryCard, StoryRail } from "@/components/Interactive";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand, PageHero, SectionHead } from "@/components/Sections";
 import { getLetters, getReviewSummary, getReviews, getVideoStories } from "@/lib/queries";
@@ -24,7 +24,7 @@ export default async function TestimonialsPage() {
             <SectionHead eyebrow="Watch" title={<>Video <span className="tag">stories</span></>} />
             <ReviewSummary s={reviewSummary} />
           </div>
-          <Reveal stagger className="story-grid">{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</Reveal>
+          <StoryRail>{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</StoryRail>
         </div>
       </section>
       <section className="section section-cream">

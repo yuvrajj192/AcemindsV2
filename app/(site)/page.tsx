@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icons";
 import { Counter, Reveal } from "@/components/Reveal";
 import { EnquireButton, VideoButton } from "@/components/ui";
 import { FacultyCard, LetterCard, PostCard, ReviewCard, ReviewSummary } from "@/components/Cards";
-import { Accordion, CourseExplorer, CourseFinder, HeroSlider, StoryCard, ToppersSlider } from "@/components/Interactive";
+import { Accordion, CourseExplorer, CourseFinder, HeroSlider, StoryCard, StoryRail, ToppersSlider } from "@/components/Interactive";
 import { ArrowLink, SectionHead } from "@/components/Sections";
 import {
   getCourses, getFaculty, getFaqs, getLetters, getPublishedPosts, getReviewSummary, getReviews,
@@ -286,7 +286,7 @@ export default async function Home() {
             <SectionHead eyebrow="Student stories" title={<>Hear it from <span className="tag">our achievers</span></>} />
             <ReviewSummary s={reviewSummary} />
           </div>
-          <Reveal stagger className="story-grid">{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</Reveal>
+          <StoryRail>{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</StoryRail>
 
           <div className="section-head center" style={{ margin: "90px auto 40px" }}>
             <span className="hand letters-title">Notes they left for Sir…</span>

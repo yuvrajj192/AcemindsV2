@@ -5,6 +5,7 @@ import Image from "next/image";
 import { colorFor, initials } from "@/lib/utils";
 import type { Category, CategoryId, Course, Faq, Post, Slide, Topper, VideoStory } from "@/lib/types";
 import { Icon } from "./Icons";
+import { Reveal } from "./Reveal";
 import { CourseCard, PostCard, TopperCard } from "./Cards";
 import { useUI } from "./ui";
 
@@ -261,6 +262,46 @@ export function Accordion({ faqs, limit }: { faqs: Faq[]; limit?: number }) {
 }
 
 /* ---------- Video story card ---------- */
+
+/** Horizontal rail of vertical (9:16) story cards, with prev/next arrows —
+ *  the row itself scrolls with snap on touch devices. Arrows only appear
+ *  when the row actually overflows. */
+export function StoryRail({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scrollable, setScrollable] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setScrollable(el.scrollWidth > el.clientWidth + 4);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const nudge = (dir: number) => {
+    const el = ref.current;
+    if (el) el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.85), behavior: "smooth" });
+  };
+  return (
+    <div className="story-rail">
+      {scrollable ? (
+        <button type="button" className="story-rail__nav story-rail__nav--prev" onClick={() => nudge(-1)} aria-label="Previous stories">
+          <Icon.left />
+        </button>
+      ) : null}
+      <div className="story-rail__viewport" ref={ref}>
+        <Reveal stagger className="story-grid">{children}</Reveal>
+      </div>
+      {scrollable ? (
+        <button type="button" className="story-rail__nav story-rail__nav--next" onClick={() => nudge(1)} aria-label="Next stories">
+          <Icon.right />
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 export function StoryCard({ v }: { v: VideoStory }) {
   const { playVideo } = useUI();
   const [playing, setPlaying] = useState(false);

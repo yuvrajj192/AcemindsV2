@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ResultsWall, StoryCard } from "@/components/Interactive";
+import { ResultsWall, StoryCard, StoryRail } from "@/components/Interactive";
 import { Counter, Reveal } from "@/components/Reveal";
 import { CtaBand, PageHero, SectionHead } from "@/components/Sections";
 import { getCategories, getResultStats, getToppers, getVideoStories } from "@/lib/queries";
@@ -28,7 +28,7 @@ export default async function ResultsPage() {
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="In their words" title={<>Topper <span className="tag">stories</span></>} />
-          <Reveal stagger className="story-grid">{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</Reveal>
+          <StoryRail>{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</StoryRail>
         </div>
       </section>
       <CtaBand />

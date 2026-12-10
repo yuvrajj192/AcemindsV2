@@ -299,8 +299,26 @@ export const jobs = pgTable("jobs", {
   ...stamps,
 });
 
-/* Job applications — submitted from /careers/[slug] (resume PDF stored in R2
+/* Job applications — submitted from /careers/[slug]/apply (resume PDF stored in R2
    under resumes/); managed in Admin → Applications. */
+export type StoredWorkEntry = {
+  company: string;
+  title: string;
+  type: string;
+  start: string; // YYYY-MM
+  end: string; // YYYY-MM ("" when current)
+  current: boolean;
+  responsibilities: string;
+  skills: string;
+};
+export type StoredEducationEntry = {
+  qualification: string;
+  college: string;
+  specialization: string;
+  startYear: string;
+  gradYear: string;
+  current: boolean;
+};
 export const jobApplications = pgTable(
   "job_applications",
   {
@@ -316,6 +334,17 @@ export const jobApplications = pgTable(
     linkedin: text("linkedin").notNull().default(""),
     portfolio: text("portfolio").notNull().default(""),
     coverLetter: text("cover_letter").notNull().default(""),
+    employmentStatus: text("employment_status").notNull().default(""),
+    company: text("company").notNull().default(""),
+    designation: text("designation").notNull().default(""),
+    noticePeriod: text("notice_period").notNull().default(""),
+    expectedCtc: text("expected_ctc").notNull().default(""),
+    currentCtc: text("current_ctc").notNull().default(""),
+    technicalSkills: text("technical_skills").notNull().default(""),
+    certifications: text("certifications").notNull().default(""),
+    additionalInfo: text("additional_info").notNull().default(""),
+    experienceEntries: jsonb("experience_entries").$type<StoredWorkEntry[]>().notNull().default([]),
+    educationEntries: jsonb("education_entries").$type<StoredEducationEntry[]>().notNull().default([]),
     resumeKey: text("resume_key").notNull(),
     resumeUrl: text("resume_url").notNull(),
     status: text("status", { enum: ["new", "review", "shortlisted", "interview", "selected", "rejected"] })
