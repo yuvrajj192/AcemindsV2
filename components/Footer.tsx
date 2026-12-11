@@ -1,6 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Category, SiteInfo } from "@/lib/types";
-import { Icon, Logo } from "./Icons";
+import { Icon } from "./Icons";
 import { Newsletter } from "./Newsletter";
 
 export function Footer({ site: S, categories }: { site: SiteInfo; categories: Category[] }) {
@@ -9,7 +10,10 @@ export function Footer({ site: S, categories }: { site: SiteInfo; categories: Ca
       <div className="container">
         <div className="footer-grid">
           <div className="footer-about">
-            <Link href="/" className="brand"><Logo /><span className="brand-text"><span className="brand-name">ACE MINDS</span><span className="brand-sub">{S.tagline} · {S.initiative}</span></span></Link>
+            <Link href="/" className="brand" aria-label="Ace Minds home">
+              <Image className="brand-img" src="/acelogo.jpeg" alt="Ace Minds — An IIT Alumni Initiative"
+                width={144} height={56} />
+            </Link>
             <p>
               Small batches, IIT alumni mentors and concept-first teaching for JEE, NEET, MHT-CET, Boards and Foundation.{" "}
               <span className="hand" style={{ color: "var(--gold-400)", fontSize: "1.3rem" }}>Science made simple.</span>
