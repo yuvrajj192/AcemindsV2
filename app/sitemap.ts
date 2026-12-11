@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPublishedPosts } from "@/lib/queries";
+import { getPublishedPosts, getJobs } from "@/lib/queries";
 
 const BASE = "https://aceminds.in";
 
@@ -18,7 +18,7 @@ const PAGES: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; pr
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getPublishedPosts();
+  const [posts, jobs] = await Promise.all([getPublishedPosts(), getJobs()]);
   return [
     ...PAGES.map((p) => ({
       url: `${BASE}${p.path}`,
@@ -28,6 +28,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...posts.map((p) => ({
       url: `${BASE}/blog/${p.slug}`,
       changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...jobs.map((j) => ({
+      url: `${BASE}/careers/${j.slug}`,
+      changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
   ];
