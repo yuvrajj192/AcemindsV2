@@ -18,15 +18,18 @@ export default async function TestimonialsPage() {
   return (
     <>
       <PageHero crumb="Testimonials" title={<>Stories from <span className="gold">our achievers</span></>} text="Video stories, handwritten notes and honest reviews from students and parents." big={String(reviewSummary.rating)} hand="on Google" />
-      <section className="section">
-        <div className="container">
-          <div className="section-head-row">
-            <SectionHead eyebrow="Watch" title={<>Video <span className="tag">stories</span></>} />
-            <ReviewSummary s={reviewSummary} />
+      {/* hide the whole block while there are no video stories — no empty gap */}
+      {videoStories.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="section-head-row">
+              <SectionHead eyebrow="Watch" title={<>Video <span className="tag">stories</span></>} />
+              <ReviewSummary s={reviewSummary} />
+            </div>
+            <StoryRail>{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</StoryRail>
           </div>
-          <StoryRail>{videoStories.map((v, i) => <StoryCard key={`${i}-${v.name}`} v={v} />)}</StoryRail>
-        </div>
-      </section>
+        </section>
+      )}
       <section className="section section-cream">
         <div className="container">
           <div className="section-head center"><span className="hand letters-title">Notes they left for Sir…</span></div>

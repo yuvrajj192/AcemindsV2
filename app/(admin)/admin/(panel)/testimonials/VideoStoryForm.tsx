@@ -158,7 +158,7 @@ export function VideoStoryForm({ initial }: { initial: VideoStoryRow | null }) {
 
         {/* ---- video source ---- */}
         <div className="frm__field frm__field--full">
-          <span>Video file (MP4 / WebM / MOV, max 300 MB) *</span>
+          <span>Video file (MP4 / WebM / MOV, max 300 MB){initial ? "" : " *"}</span>
           <input ref={fileRef} type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
             onChange={onFile}
             style={{ border: "1.5px dashed var(--line)", borderRadius: 12, padding: "12px 14px", background: "var(--cream-50)" }} />

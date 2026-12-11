@@ -57,7 +57,12 @@ export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
     const coverId = text(fd, "coverId");
     if (!name) return { ok: false, error: "Student name is required." };
 
-    // direct uploaded file (client already PUT it to R2) OR a YouTube link
+    const id = text(fd, "id");
+    const prev = id ? await db.query.videoStories.findFirst({ where: eq(schema.videoStories.id, id) }) : null;
+
+    // direct uploaded file (client already PUT it to R2) OR a YouTube link.
+    // Editing without picking a new file keeps whatever the story already plays —
+    // only a brand-new story has no video to fall back to.
     let videoUrl: string;
     if (videoKey) {
       videoUrl = publicUrlFor(videoKey);
@@ -65,6 +70,8 @@ export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
       videoUrl = toYouTubeEmbed(rawVideo);
     } else if (rawVideo && /^https:\/\/.+\.(mp4|webm|mov)(\?.*)?$/i.test(rawVideo)) {
       videoUrl = rawVideo;
+    } else if (prev?.videoUrl) {
+      videoUrl = prev.videoUrl;
     } else {
       return { ok: false, error: "Upload a video file or paste a valid YouTube link." };
     }
@@ -74,6 +81,9 @@ export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
       .map((l) => l.trim())
       .filter(Boolean);
 
+    // the key that actually backs the resolved URL ("" for YouTube / pasted links)
+    const finalVideoKey = videoKey || (prev && videoUrl === prev.videoUrl ? prev.videoKey : "");
+
     const values = {
       name,
       batch,
@@ -81,25 +91,19 @@ export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
       designation: text(fd, "designation").slice(0, 140),
       lines,
       videoUrl,
-      videoKey: videoKey || "",
+      videoKey: finalVideoKey,
       coverId: coverId || null,
       sortOrder: Number(fd.get("sortOrder") || 0),
       published: fd.get("published") === "on",
     };
 
-    const id = text(fd, "id");
     let savedId = id;
     if (id) {
-      // if replacing an uploaded file, clean up the old object
-      const prev = await db.query.videoStories.findFirst({ where: eq(schema.videoStories.id, id) });
+      // NOTE: a replaced video file is intentionally left in R2 — pages that
+      // were already open still reference the old URL, and deleting it right
+      // away made those players show a blank/404 video. Only deleting the
+      // story itself (deleteVideoStory) removes its current file.
       await db.update(schema.videoStories).set(values).where(eq(schema.videoStories.id, id));
-      if (prev?.videoKey && prev.videoKey !== videoKey) {
-        try {
-          await deleteObject(prev.videoKey);
-        } catch {
-          /* best effort */
-        }
-      }
     } else {
       const [row] = await db.insert(schema.videoStories).values(values).returning({ id: schema.videoStories.id });
       savedId = row.id;
