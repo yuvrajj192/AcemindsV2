@@ -59,3 +59,17 @@ export async function deleteReview(id: string): Promise<void> {
   revalidatePath("/");
   revalidatePath("/testimonials");
 }
+
+/* Persist a drag-reposition: ids in display order → consecutive sort_order 0..n-1 */
+export async function reorderReviews(ids: string[]): Promise<void> {
+  await requireStaff();
+  await db.transaction(async (tx) => {
+    for (let i = 0; i < ids.length; i++) {
+      await tx.update(schema.reviews).set({ sortOrder: i }).where(eq(schema.reviews.id, ids[i]));
+    }
+  });
+  updateTag("reviews");
+  revalidatePath("/admin/testimonials");
+  revalidatePath("/");
+  revalidatePath("/testimonials");
+}

@@ -12,7 +12,7 @@ export function Footer({ site: S, categories }: { site: SiteInfo; categories: Ca
           <div className="footer-about">
             <Link href="/" className="brand" aria-label="Ace Minds home">
               <Image className="brand-img" src="/acelogo.jpeg" alt="Ace Minds — An IIT Alumni Initiative"
-                width={144} height={56} />
+                width={145} height={57} />
             </Link>
             <p>
               Small batches, IIT alumni mentors and concept-first teaching for JEE, NEET, MHT-CET, Boards and Foundation.{" "}

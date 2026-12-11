@@ -160,7 +160,7 @@ export const getVideoStories = () =>
       const rows = await db.query.videoStories.findMany({
         where: eq(schema.videoStories.published, true),
         with: { cover: true },
-        orderBy: [asc(schema.videoStories.sortOrder)],
+        orderBy: [asc(schema.videoStories.sortOrder), asc(schema.videoStories.createdAt)],
       });
       return rows.map((r) => ({
         name: r.name, batch: r.batch, headline: r.headline, designation: r.designation ?? "",
@@ -226,7 +226,7 @@ export const getReviews = () =>
     async (): Promise<Review[]> => {
       const rows = await db.query.reviews.findMany({
         where: eq(schema.reviews.published, true),
-        orderBy: [desc(schema.reviews.createdAt)],
+        orderBy: [asc(schema.reviews.sortOrder), asc(schema.reviews.createdAt)],
       });
       return rows.map((r) => ({ name: r.name, role: r.role, when: timeAgo(r.createdAt), text: r.body }));
     },

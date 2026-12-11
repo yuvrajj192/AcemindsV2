@@ -136,3 +136,18 @@ export async function deleteVideoStory(id: string): Promise<void> {
   revalidatePath("/results");
   revalidatePath("/testimonials");
 }
+
+/* Persist a drag-reposition: ids in display order → consecutive sort_order 0..n-1 */
+export async function reorderVideoStories(ids: string[]): Promise<void> {
+  await requireStaff();
+  await db.transaction(async (tx) => {
+    for (let i = 0; i < ids.length; i++) {
+      await tx.update(schema.videoStories).set({ sortOrder: i }).where(eq(schema.videoStories.id, ids[i]));
+    }
+  });
+  updateTag("video-stories");
+  revalidatePath("/admin/testimonials");
+  revalidatePath("/");
+  revalidatePath("/results");
+  revalidatePath("/testimonials");
+}
