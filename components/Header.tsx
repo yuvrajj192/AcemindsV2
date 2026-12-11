@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Category, SiteInfo } from "@/lib/types";
-import { Icon, Logo } from "./Icons";
+import { Icon } from "./Icons";
 import { useUI } from "./ui";
 
 const why = [
@@ -59,8 +60,8 @@ export function Header({ site: S, categories }: { site: SiteInfo; categories: Ca
       <header className={`site-header${scrolled ? " scrolled" : ""}`}>
         <div className="container">
           <Link href="/" className="brand" aria-label="Ace Minds home">
-            <Logo />
-            <span className="brand-text"><span className="brand-name">ACE MINDS</span><span className="brand-sub">{S.initiative}</span></span>
+            <Image className="brand-img" src="/acelogo.jpeg" alt="Ace Minds — An IIT Alumni Initiative"
+              width={144} height={56} priority />
           </Link>
 
           <nav className="main-nav" aria-label="Primary">
