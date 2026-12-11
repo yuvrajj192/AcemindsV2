@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_IN",
       title: p.title,
       description: p.excerpt,
-      images: [{ url: p.img ?? "/img/lectures/equation-of-trajectory.webp" }],
+      images: [{ url: p.img ?? "/acelogo.jpeg" }],
     },
   };
 }

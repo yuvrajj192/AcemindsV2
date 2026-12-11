@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     alternateLocale: "en_US",
     title: "Ace Minds — Learn from IITians. Rank higher.",
     description: "Small batches, IIT alumni mentors and weekly tests for JEE, NEET, CET & Boards.",
-    images: ["/img/lectures/equation-of-trajectory.webp"],
+    images: [{ url: "/acelogo.jpeg", width: 1280, height: 499, alt: "Ace Minds — An IIT Alumni Initiative" }],
     siteName: "Ace Minds",
     type: "website",
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ace Minds — Learn from IITians. Rank higher.",
     description: "Small batches, IIT alumni mentors and weekly tests for JEE, NEET, CET & Boards.",
-    images: ["/img/lectures/equation-of-trajectory.webp"],
+    images: [{ url: "/acelogo.jpeg", width: 1280, height: 499, alt: "Ace Minds — An IIT Alumni Initiative" }],
   },
 };
 
