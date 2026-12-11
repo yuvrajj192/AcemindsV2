@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts, getJobs } from "@/lib/queries";
 
-const BASE = "https://aceminds.in";
+const BASE = "https://www.aceminds.in";
 
 const PAGES: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; priority: number }[] = [
   { path: "", changeFrequency: "daily", priority: 1 },

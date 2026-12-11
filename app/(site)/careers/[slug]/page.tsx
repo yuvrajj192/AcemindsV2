@@ -41,7 +41,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
     title: job.title,
     description: job.description,
     employmentType: job.employmentType.toUpperCase().replace(/-/g, "_"),
-    hiringOrganization: { "@type": "Organization", name: "Ace Minds Private Tutorials", url: "https://aceminds.in" },
+    hiringOrganization: { "@type": "Organization", name: "Ace Minds Private Tutorials", url: "https://www.aceminds.in" },
     jobLocation: {
       "@type": "Place",
       address: { "@type": "PostalAddress", addressLocality: job.location || "Nashik, Maharashtra", addressCountry: "IN" },

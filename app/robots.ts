@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/api"],
       },
     ],
-    sitemap: "https://aceminds.in/sitemap.xml",
-    host: "https://aceminds.in",
+    sitemap: "https://www.aceminds.in/sitemap.xml",
+    host: "https://www.aceminds.in",
   };
 }

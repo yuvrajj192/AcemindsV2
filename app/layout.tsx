@@ -8,7 +8,7 @@ const caveat = Caveat({ weight: ["600", "700"], subsets: ["latin"], variable: "-
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--ff-jakarta", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aceminds.in"),
+  metadataBase: new URL("https://www.aceminds.in"),
   title: {
     default: "Ace Minds · IIT-JEE, NEET, MHT-CET & Boards Coaching | An IIT Alumni Initiative",
     template: "%s · Ace Minds",

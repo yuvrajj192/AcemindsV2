@@ -91,7 +91,7 @@ async function sendEnquiryAlert(e: {
     const publicKey = process.env.EMAILJS_PUBLIC_KEY;
     if (!serviceId || !templateId || !publicKey) return; // not configured — silently skip
 
-    const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aceminds.in";
+    const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aceminds.in";
     const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

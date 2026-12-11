@@ -13,8 +13,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     "@type": "EducationalOrganization",
     name: "Ace Minds",
     alternateName: "Ace Minds Private Tutorials",
-    url: "https://aceminds.in",
-    logo: "https://aceminds.in/acelogo.jpeg",
+    url: "https://www.aceminds.in",
+    logo: "https://www.aceminds.in/acelogo.jpeg",
     description:
       "An IIT alumni initiative offering small-batch coaching for IIT-JEE, NEET, MHT-CET, Board exams and Foundation students.",
     email: site.email,
