@@ -55,7 +55,7 @@ export async function saveVideoStory(fd: FormData): Promise<SaveResult> {
     const rawVideo = text(fd, "videoUrl");
     const videoKey = text(fd, "videoKey"); // set by the client after uploading a file
     const coverId = text(fd, "coverId");
-    if (!name || !batch || !headline) return { ok: false, error: "Name, batch and headline are required." };
+    if (!name) return { ok: false, error: "Student name is required." };
 
     // direct uploaded file (client already PUT it to R2) OR a YouTube link
     let videoUrl: string;

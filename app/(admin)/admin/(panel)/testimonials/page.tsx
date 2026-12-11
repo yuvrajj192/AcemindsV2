@@ -59,8 +59,8 @@ export default async function TestimonialsAdminPage({ searchParams }: { searchPa
                 return (
                   <tr key={s.id}>
                     <td>{s.name}</td>
-                    <td>{s.batch}</td>
-                    <td>{s.headline}</td>
+                    <td>{s.batch || "—"}</td>
+                    <td>{s.headline || "—"}</td>
                     <td className="tbl__wrap">
                       {id ? (
                         <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">

@@ -340,12 +340,12 @@ export function StoryCard({ v }: { v: VideoStory }) {
       aria-label={`Play ${v.name}'s story`}
     >
       <span className="story-head">Student story</span>
-      <span className="story-stat"><b>{v.headline}</b>{v.lines.map((l) => <span key={l}>{l}</span>)}</span>
+      <span className="story-stat">{v.headline ? <b>{v.headline}</b> : null}{v.lines.map((l) => <span key={l}>{l}</span>)}</span>
       {v.cover ? null : (
         <span className="story-face" style={{ ["--c" as string]: colorFor(v.name) }}>{initials(v.name)}</span>
       )}
       <span className="play-btn"><Icon.play /></span>
-      <span className="story-name">{v.name} <small>{meta}</small></span>
+      <span className="story-name">{v.name}{meta ? <> <small>{meta}</small></> : null}</span>
     </button>
   );
 }

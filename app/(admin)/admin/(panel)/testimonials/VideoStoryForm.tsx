@@ -135,13 +135,13 @@ export function VideoStoryForm({ initial }: { initial: VideoStoryRow | null }) {
             onChange={(e) => setName(e.target.value)} />
         </label>
         <label className="frm__field">
-          <span>Batch / year *</span>
-          <input name="batch" defaultValue={initial?.batch} placeholder="2026 Batch" required
+          <span>Batch / year</span>
+          <input name="batch" defaultValue={initial?.batch} placeholder="2026 Batch"
             onChange={(e) => setBatch(e.target.value)} />
         </label>
         <label className="frm__field">
-          <span>Headline (big result) *</span>
-          <input name="headline" defaultValue={initial?.headline} placeholder="IIT Bombay" required
+          <span>Headline (big result)</span>
+          <input name="headline" defaultValue={initial?.headline} placeholder="IIT Bombay"
             onChange={(e) => setHeadline(e.target.value)} />
         </label>
         <label className="frm__field">
@@ -207,14 +207,14 @@ export function VideoStoryForm({ initial }: { initial: VideoStoryRow | null }) {
           style={cover ? ({ ["--cover" as string]: `url(${cover.url})` } as React.CSSProperties) : undefined}>
           <span className="story-head">Student story</span>
           <span className="story-stat">
-            <b>{headline || "Headline"}</b>
+            {headline ? <b>{headline}</b> : null}
             {(previewLines.length ? previewLines : ["Result line"]).map((l) => <span key={l}>{l}</span>)}
           </span>
           {!cover ? (
             <span className="story-face">{(name || "S").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</span>
           ) : null}
           <span className="play-btn"><Icon.play /></span>
-          <span className="story-name">{name || "Student name"} <small>{batch || "Batch"}</small></span>
+          <span className="story-name">{name || "Student name"}{batch ? <> <small>{batch}</small></> : null}</span>
         </div>
         {videoPreview ? (
           <video className="story-preview__video" src={videoPreview} controls preload="metadata" />
